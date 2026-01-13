@@ -1,0 +1,34 @@
+Project Name: Inventory Management Backend
+Purpose: Provide APIs for user authentication and inventory item management .
+Tech: Node.js, Express.js, MongoDB/postgreSQL, JWT
+Base URL:
+http://localhost:4000
+
+Authentication:
+JWT-based token
+Sent in header:
+Authorization: Bearer <token>
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+

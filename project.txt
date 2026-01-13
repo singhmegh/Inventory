@@ -1,0 +1,89 @@
+------------------------------------------- API Contract :--------------------------------------------------
+API Contracts are agreements between two systems that explain how they will talk to each other using an API. They clearly define things like what data can be sent and received, what methods can be used, and how requests should be made. These contracts help both the API provider and user understand how the API works, making sure everything runs smoothly and as expected.
+
+- Endpoints: URLs where the frontend will send requests.
+- Methods: HTTP methods (e.g., GET, POST, PUT, DELETE) for different operations.
+- Request Body: The format and structure of data the frontend sends to the backend.
+- Response Structure: The format of the data the backend returns to the frontend.
+- Error Codes: Agreed-upon codes and messages when something goes wrong.
+
+-----------------------   Example of an API Contract:  --------------------------------------------
+simple API contract example for a GET request to retrieve user data:
+
+Endpoint: /users/{id}
+- Method: GET
+- Request Params: id (string)
+- Response:
+```json
+{
+“id”: “123”,
+“name”: “John Doe”,
+“email”: “johndoe@example.com”
+}
+```
+- Error Codes:
+— 404: User not found
+— 500: Internal server error
+This contract serves as a blueprint for how the backend and frontend teams will communicate, ensuring both sides are in sync.
+
+Team Collaboration: Frontend and backend teams can work independently using the contract.
+Easy Integration: Simplifies connecting with third-party or external systems.
+
+---------------------------------Steps for Designing API Contracts ----------------------------------------------
+
+1) Define the Purpose
+2) Identoify Endpoints
+3) HTTP methods
+4) Details request & response methods
+5) Implement Authentication & Authorization
+6) Error Handling
+7) Document the API
+
+
+//--------------------------------------------JWT -------------------------------------------------------------
+A JSON Web Token (JWT) is a secure way to send information between a client and a server. It is mainly used in web applications and APIs to verify users and prevent unauthorized access. A JWT is JSON data secured with a cryptographic signature.
+
+## The signing can be done using these cryptographic methods:
+
+1) HMAC (Hash-based Message Authentication Code)
+2) RSA or ECDSA (Asymmetric cryptographic algorithms)
+
+## A JWT consists of three parts, separated by dots (.)
+
+--> Header. Payload. Signature
+1) Header: Contains metadata about the token, such as the algorithm used for signing.
+
+{
+    "alg": "HS256",
+    "typ": "JWT"
+}
+
+=> alg: Algorithm used for signing (e.g., HS256, RS256).
+=> typ: Token type, always "JWT".
+2) Payload: Stores the claims, i.e., data being transmitted.
+
+{
+    "userId": 123,
+    "role": "admin",
+    "exp": 1672531199
+}
+
+--> iss (Issuer): Identifies who issued the token.
+--> sub (Subject): Represents the user or entity the token is about.
+--> aud (Audience): Specifies the intended recipient.
+--> exp (Expiration): Defines when the token expires.
+--> iat (Issued At): Timestamp when the token was created.
+--> nbf (Not Before): Specifies when the token becomes valid.
+
+
+3) Signature: Ensures the token's integrity and authenticity.
+
+HMACSHA256(
+    base64UrlEncode(header) + "." + base64UrlEncode(payload),
+    secret
+)
+
+------------------------------------------How JWT work -------------------------------------
+
+client ---> server ------> server generates JWT -------->client------------> further request ke liye server ko bejhega
+
