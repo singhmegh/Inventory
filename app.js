@@ -22,6 +22,7 @@ app.use("/", productRoutes);
 
 app.use("/api-docs", swaggerUi.serve, swaggerUi.setup(swaggerSpec));
 
+
 app.listen(3000, () => {
   console.log("Server running on port 3000");
 });

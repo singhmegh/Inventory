@@ -1,6 +1,7 @@
 const swaggerJSDoc = require("swagger-jsdoc");
 
 const swaggerOptions = {
+  failOnErrors: true,
   definition: {
     openapi: "3.0.0",
     info: {

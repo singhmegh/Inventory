@@ -17,6 +17,11 @@ const productSchema = new mongoose.Schema(
       type: Number,
       required: true,
     },
+    createdBy: {
+      type: mongoose.Schema.Types.ObjectId,
+      ref: "user",
+      required: true,
+    },
   },
   { timestamps: true }
 );

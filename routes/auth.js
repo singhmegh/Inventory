@@ -50,8 +50,10 @@ router.post("/login", async (req, res) => {
     const token = jwt.sign(
       { userId: user._id },
       "SECRET_KEY",
-      { expiresIn: "1h" }
+      { expiresIn: "1d" }
     );
+
+    
 
     res.status(200).json({ token });
   } catch (error) {
